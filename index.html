@@ -138,8 +138,8 @@
     document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMenu()});
     document.getElementById("search").addEventListener("input",renderMenu);
     function setLinks(){
-      const wa = WHATSAPP_NUMBER ? `https://wa.me/${625793010588}?text=${encodeURIComponent("Halo NOGAJE, saya mau tanya menu.")}` : "#";
-      ["contactLink","floatWa"].forEach(id=>{const el=document.getElementById(id);el.href=wa;el.addEventListener("click",e=>{if(62579310588){e.preventDefault();alert("Nomor WhatsApp belum diatur. Isi WHATSAPP_NUMBER di bagian script website.");}})});
+      const wa = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo NOGAJE, saya mau tanya menu.")}` : "#";
+      ["contactLink","floatWa"].forEach(id=>{const el=document.getElementById(id);el.href=wa;el.addEventListener("click",e=>{if(WHATSAPP_NUMBER){e.preventDefault();alert("Nomor WhatsApp belum diatur. Isi WHATSAPP_NUMBER di bagian script website.");}})});
       const maps=document.getElementById("mapsLink");maps.href=MAPS_URL||"#";maps.addEventListener("click",e=>{if(!MAPS_URL){e.preventDefault();alert("Link lokasi belum diatur. Isi MAPS_URL di bagian script website.");}});
     }
     document.getElementById("year").textContent=new Date().getFullYear();
